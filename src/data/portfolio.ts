@@ -83,9 +83,9 @@ export interface PortfolioConfig {
 
 export const portfolio: PortfolioConfig = {
   profile: {
-    monogram: 'YN_',
+    monogram: 'NA_',
     name: 'Your Name',
-    role: 'Your Role / Specialization',
+    role: 'Your Role',
     location: '',
     status: '',
     bio: '',

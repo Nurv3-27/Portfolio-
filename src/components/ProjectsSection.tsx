@@ -123,7 +123,12 @@ export function ProjectsSection({
 
           return (
             <Reveal key={project.id} delayMs={Math.min(itemIndex * 50, 200)} className="h-full">
-              <article className="group flex h-full flex-col rounded-lg border border-[#E4E4E7] bg-white p-6 transition-colors duration-200 hover:border-[#9F1239]/70 md:p-7 dark:border-[#23232A] dark:bg-[#111115] dark:hover:border-[#E11D48]/70">
+              <article
+                onClick={canOpenModal ? () => onSelectProject(project) : undefined}
+                className={`group flex h-full flex-col rounded-lg border border-[#E4E4E7] bg-white p-6 transition-colors duration-200 hover:border-[#9F1239]/70 md:p-7 dark:border-[#23232A] dark:bg-[#111115] dark:hover:border-[#E11D48]/70 ${
+                  canOpenModal ? 'cursor-pointer' : ''
+                }`}
+              >
                 <div className="flex-1">
                   {showImage && <ProjectImage src={project.image!.trim()} title={project.title} />}
 
@@ -178,7 +183,10 @@ export function ProjectsSection({
                     {canOpenModal && (
                       <button
                         type="button"
-                        onClick={() => onSelectProject(project)}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onSelectProject(project);
+                        }}
                         className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#9F1239] transition-colors duration-150 hover:text-[#BE123C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] whitespace-nowrap shrink-0 dark:text-[#E11D48] dark:hover:text-[#F43F5E] cursor-pointer"
                       >
                         <span>Architecture Notes</span>
@@ -192,6 +200,7 @@ export function ProjectsSection({
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={(event) => event.stopPropagation()}
                         className="inline-flex items-center gap-1.5 font-mono text-xs text-[#52525B] transition-colors duration-150 hover:text-[#09090B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] whitespace-nowrap shrink-0 dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
                       >
                         {link.kind === 'repo' && <Code2 className="h-3.5 w-3.5" aria-hidden="true" />}
