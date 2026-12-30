@@ -1,0 +1,6 @@
+{
+  "name": "DevFolio Template",
+  "description": "A clean, animated, modular developer portfolio template driven by a single configuration file.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
